@@ -82,6 +82,8 @@ Workflow `.github/workflows/ci.yml` запускается на `push` и `pull_
 
 Репозиторий закрытый. Отчёты Actions доступны после входа в аккаунт GitHub, у которого есть доступ к репозиторию. [Запуски Java API Security CI](https://github.com/frte-frte/secure-rest-api-java/actions).
 
+GitHub зарегистрировал workflow, а `actionlint` подтвердил корректность конфигурации. Первый запуск завершился со статусом `startup_failure` до создания заданий. Для сдачи приложены локальные отчёты. [Диагностика первого запуска](https://github.com/frte-frte/secure-rest-api-java/actions/runs/48089802189).
+
 ## Локальные отчёты от 8 декабря 2026 года
 
 **SAST.** SpotBugs 4.10.5 с Find Security Bugs 1.14.0 завершил проверку без замечаний. В копии отчёта пути к локальным файлам представлены относительными путями или именами файлов. [Отчёт SpotBugs](docs/evidence/spotbugs.xml).
