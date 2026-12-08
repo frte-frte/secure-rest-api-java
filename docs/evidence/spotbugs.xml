@@ -1,0 +1,70 @@
+<?xml version='1.0' encoding='utf-8'?>
+<BugCollection sequence="0" release="" analysisTimestamp="1796742346408" version="4.10.5" timestamp="1796742335810">
+  <Project projectName="secure-notes-api">
+    <Jar>target/classes</Jar>
+    <AuxClasspathEntry>jackson-databind-2.23.0.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>jackson-annotations-2.23.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>jackson-core-2.23.0.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>h2-2.5.252.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>nimbus-jose-jwt-10.11.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>bcrypt-0.10.2.jar</AuxClasspathEntry>
+    <AuxClasspathEntry>bytes-1.5.0.jar</AuxClasspathEntry>
+    <Plugin id="com.h3xstream.findsecbugs" enabled="true" />
+    <SrcDir>src/main/java</SrcDir>
+    <SrcDir>target/generated-sources/annotations</SrcDir>
+    <WrkDir>target</WrkDir>
+  </Project>
+  <Errors missingClasses="0" errors="0" />
+  <FindBugsSummary num_packages="1" total_classes="12" total_size="415" clock_seconds="3.37" referenced_classes="137" vm_version="17.0.12+8-LTS-286" total_bugs="0" java_version="17.0.12" gc_seconds="0.05" alloc_mbytes="512.00" cpu_seconds="14.44" peak_mbytes="229.93" timestamp="Tue, 8 Dec 2026 18:05:35 +0300">
+    <FileStats path="lab/secureapi/HttpJson.java" size="57" bugCount="0" />
+    <FileStats path="lab/secureapi/Main.java" size="42" bugCount="0" />
+    <FileStats path="lab/secureapi/NotesApi.java" size="153" bugCount="0" />
+    <FileStats path="lab/secureapi/NotesStore.java" size="87" bugCount="0" />
+    <FileStats path="lab/secureapi/Passwords.java" size="27" bugCount="0" />
+    <FileStats path="lab/secureapi/Tokens.java" size="49" bugCount="0" />
+    <PackageStats package="lab.secureapi" total_bugs="0" total_size="415" total_types="12">
+      <ClassStats bugs="0" size="48" interface="false" sourceFile="HttpJson.java" class="lab.secureapi.HttpJson" />
+      <ClassStats bugs="0" size="9" interface="false" sourceFile="HttpJson.java" class="lab.secureapi.HttpJson$ClientError" />
+      <ClassStats bugs="0" size="42" interface="false" sourceFile="Main.java" class="lab.secureapi.Main" />
+      <ClassStats bugs="0" size="129" interface="false" sourceFile="NotesApi.java" class="lab.secureapi.NotesApi" />
+      <ClassStats bugs="0" size="20" interface="false" sourceFile="NotesApi.java" class="lab.secureapi.NotesApi$LoginLimit" />
+      <ClassStats bugs="0" size="2" interface="true" sourceFile="NotesApi.java" class="lab.secureapi.NotesApi$ProtectedRoute" />
+      <ClassStats bugs="0" size="2" interface="true" sourceFile="NotesApi.java" class="lab.secureapi.NotesApi$Route" />
+      <ClassStats bugs="0" size="65" interface="false" sourceFile="NotesStore.java" class="lab.secureapi.NotesStore" />
+      <ClassStats bugs="0" size="12" interface="false" sourceFile="NotesStore.java" class="lab.secureapi.NotesStore$Note" />
+      <ClassStats bugs="0" size="10" interface="false" sourceFile="NotesStore.java" class="lab.secureapi.NotesStore$User" />
+      <ClassStats bugs="0" size="27" interface="false" sourceFile="Passwords.java" class="lab.secureapi.Passwords" />
+      <ClassStats bugs="0" size="49" interface="false" sourceFile="Tokens.java" class="lab.secureapi.Tokens" />
+    </PackageStats>
+    <FindBugsProfile>
+      <ClassProfile avgMicrosecondsPerInvocation="413" totalMilliseconds="526" name="edu.umd.cs.findbugs.classfile.engine.ClassInfoAnalysisEngine" maxMicrosecondsPerInvocation="16636" standardDeviationMicrosecondsPerInvocation="917" invocations="1275" />
+      <ClassProfile avgMicrosecondsPerInvocation="169" totalMilliseconds="217" name="edu.umd.cs.findbugs.classfile.engine.ClassDataAnalysisEngine" maxMicrosecondsPerInvocation="3113" standardDeviationMicrosecondsPerInvocation="152" invocations="1282" />
+      <ClassProfile avgMicrosecondsPerInvocation="1252" totalMilliseconds="171" name="edu.umd.cs.findbugs.detect.FieldItemSummary" maxMicrosecondsPerInvocation="12998" standardDeviationMicrosecondsPerInvocation="2258" invocations="137" />
+      <ClassProfile avgMicrosecondsPerInvocation="1071" totalMilliseconds="146" name="edu.umd.cs.findbugs.detect.FindNoSideEffectMethods" maxMicrosecondsPerInvocation="13912" standardDeviationMicrosecondsPerInvocation="2042" invocations="137" />
+      <ClassProfile avgMicrosecondsPerInvocation="214" totalMilliseconds="101" name="edu.umd.cs.findbugs.OpcodeStack$JumpInfoFactory" maxMicrosecondsPerInvocation="3256" standardDeviationMicrosecondsPerInvocation="302" invocations="473" />
+      <ClassProfile avgMicrosecondsPerInvocation="303" totalMilliseconds="81" name="edu.umd.cs.findbugs.classfile.engine.bcel.JavaClassAnalysisEngine" maxMicrosecondsPerInvocation="27350" standardDeviationMicrosecondsPerInvocation="1699" invocations="269" />
+      <ClassProfile avgMicrosecondsPerInvocation="833" totalMilliseconds="59" name="edu.umd.cs.findbugs.classfile.engine.bcel.TypeDataflowFactory" maxMicrosecondsPerInvocation="18448" standardDeviationMicrosecondsPerInvocation="2233" invocations="71" />
+      <ClassProfile avgMicrosecondsPerInvocation="378" totalMilliseconds="51" name="edu.umd.cs.findbugs.detect.FunctionsThatMightBeMistakenForProcedures" maxMicrosecondsPerInvocation="3231" standardDeviationMicrosecondsPerInvocation="660" invocations="137" />
+      <ClassProfile avgMicrosecondsPerInvocation="374" totalMilliseconds="51" name="edu.umd.cs.findbugs.detect.NoteDirectlyRelevantTypeQualifiers" maxMicrosecondsPerInvocation="6972" standardDeviationMicrosecondsPerInvocation="788" invocations="137" />
+      <ClassProfile avgMicrosecondsPerInvocation="364" totalMilliseconds="49" name="edu.umd.cs.findbugs.detect.EqualsOperandShouldHaveClassCompatibleWithThis" maxMicrosecondsPerInvocation="28707" standardDeviationMicrosecondsPerInvocation="2443" invocations="137" />
+      <ClassProfile avgMicrosecondsPerInvocation="815" totalMilliseconds="49" name="edu.umd.cs.findbugs.ba.npe.NullDerefAndRedundantComparisonFinder" maxMicrosecondsPerInvocation="6267" standardDeviationMicrosecondsPerInvocation="1120" invocations="61" />
+      <ClassProfile avgMicrosecondsPerInvocation="39" totalMilliseconds="48" name="edu.umd.cs.findbugs.util.TopologicalSort" maxMicrosecondsPerInvocation="1019" standardDeviationMicrosecondsPerInvocation="76" invocations="1221" />
+      <ClassProfile avgMicrosecondsPerInvocation="699" totalMilliseconds="47" name="edu.umd.cs.findbugs.classfile.engine.bcel.MethodGenFactory" maxMicrosecondsPerInvocation="31928" standardDeviationMicrosecondsPerInvocation="3842" invocations="68" />
+      <ClassProfile avgMicrosecondsPerInvocation="331" totalMilliseconds="45" name="edu.umd.cs.findbugs.detect.CalledMethods" maxMicrosecondsPerInvocation="14381" standardDeviationMicrosecondsPerInvocation="1282" invocations="137" />
+      <ClassProfile avgMicrosecondsPerInvocation="742" totalMilliseconds="45" name="com.h3xstream.findsecbugs.taintanalysis.TaintDataflowEngine" maxMicrosecondsPerInvocation="6367" standardDeviationMicrosecondsPerInvocation="1192" invocations="61" />
+      <ClassProfile avgMicrosecondsPerInvocation="614" totalMilliseconds="44" name="edu.umd.cs.findbugs.classfile.engine.bcel.ValueNumberDataflowFactory" maxMicrosecondsPerInvocation="8126" standardDeviationMicrosecondsPerInvocation="1103" invocations="72" />
+      <ClassProfile avgMicrosecondsPerInvocation="692" totalMilliseconds="42" name="edu.umd.cs.findbugs.classfile.engine.bcel.IsNullValueDataflowFactory" maxMicrosecondsPerInvocation="4179" standardDeviationMicrosecondsPerInvocation="870" invocations="61" />
+      <ClassProfile avgMicrosecondsPerInvocation="283" totalMilliseconds="38" name="edu.umd.cs.findbugs.detect.OverridingEqualsNotSymmetrical" maxMicrosecondsPerInvocation="8825" standardDeviationMicrosecondsPerInvocation="825" invocations="137" />
+      <ClassProfile avgMicrosecondsPerInvocation="542" totalMilliseconds="36" name="edu.umd.cs.findbugs.classfile.engine.bcel.CFGFactory" maxMicrosecondsPerInvocation="8986" standardDeviationMicrosecondsPerInvocation="1158" invocations="68" />
+      <ClassProfile avgMicrosecondsPerInvocation="256" totalMilliseconds="35" name="edu.umd.cs.findbugs.detect.BuildObligationPolicyDatabase" maxMicrosecondsPerInvocation="2556" standardDeviationMicrosecondsPerInvocation="412" invocations="137" />
+      <ClassProfile avgMicrosecondsPerInvocation="229" totalMilliseconds="31" name="edu.umd.cs.findbugs.detect.BuildStringPassthruGraph" maxMicrosecondsPerInvocation="4507" standardDeviationMicrosecondsPerInvocation="482" invocations="137" />
+      <ClassProfile avgMicrosecondsPerInvocation="484" totalMilliseconds="29" name="edu.umd.cs.findbugs.classfile.engine.bcel.UnconditionalValueDerefDataflowFactory" maxMicrosecondsPerInvocation="3346" standardDeviationMicrosecondsPerInvocation="597" invocations="61" />
+      <ClassProfile avgMicrosecondsPerInvocation="422" totalMilliseconds="20" name="edu.umd.cs.findbugs.detect.FindRefComparison$SpecialTypeAnalysis" maxMicrosecondsPerInvocation="2375" standardDeviationMicrosecondsPerInvocation="501" invocations="49" />
+      <ClassProfile avgMicrosecondsPerInvocation="127" totalMilliseconds="17" name="edu.umd.cs.findbugs.detect.BuildAccessMethodsDatabase" maxMicrosecondsPerInvocation="1685" standardDeviationMicrosecondsPerInvocation="250" invocations="137" />
+      <ClassProfile avgMicrosecondsPerInvocation="125" totalMilliseconds="17" name="edu.umd.cs.findbugs.detect.ReflectiveClasses" maxMicrosecondsPerInvocation="1692" standardDeviationMicrosecondsPerInvocation="246" invocations="137" />
+      <ClassProfile avgMicrosecondsPerInvocation="267" totalMilliseconds="16" name="edu.umd.cs.findbugs.classfile.engine.bcel.ValueRangeAnalysisFactory" maxMicrosecondsPerInvocation="5489" standardDeviationMicrosecondsPerInvocation="906" invocations="63" />
+    </FindBugsProfile>
+  </FindBugsSummary>
+  <ClassFeatures />
+  <History />
+</BugCollection>

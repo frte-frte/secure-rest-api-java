@@ -1,0 +1,100 @@
+name: Java API Security CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: HTTP integration tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: mvn --batch-mode --no-transfer-progress test
+
+  sast:
+    name: SAST (SpotBugs and Find Security Bugs)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Analyze Java bytecode
+        run: mvn --batch-mode --no-transfer-progress compile spotbugs:check
+      - name: Summarize findings
+        if: ${{ !cancelled() }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import xml.etree.ElementTree as ET
+          findings = ET.parse('target/spotbugsXml.xml').findall('.//BugInstance')
+          print('## SAST — SpotBugs and Find Security Bugs')
+          print(f'Findings: **{len(findings)}**')
+          PY
+      - name: Upload SpotBugs XML report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sast-spotbugs
+          path: target/spotbugsXml.xml
+          if-no-files-found: error
+
+  sca:
+    name: SCA (OWASP Dependency-Check)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Resolve runtime dependencies
+        run: |
+          mvn --batch-mode --no-transfer-progress dependency:copy-dependencies \
+            -DincludeScope=runtime -DoutputDirectory=target/lib
+      - name: Scan direct and transitive dependencies
+        run: |
+          mkdir -p reports
+          docker run --rm --user 0:0 \
+            --volume "$PWD/target/lib:/dependencies:ro" \
+            --volume "$PWD/reports:/reports" \
+            owasp/dependency-check-action:latest \
+            --project secure-notes-api --scan /dependencies --out /reports \
+            --format HTML --format JSON --noupdate --disableOssIndex --disableVersionCheck --failOnCVSS 7
+      - name: Summarize findings
+        if: ${{ !cancelled() }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from pathlib import Path
+          report = json.loads(Path('reports/dependency-check-report.json').read_text(encoding='utf-8'))
+          dependencies = report['dependencies']
+          if not dependencies:
+              raise SystemExit('Dependency-Check did not scan any dependencies.')
+          findings = sum(len(dependency.get('vulnerabilities', [])) for dependency in dependencies)
+          print('## SCA — OWASP Dependency-Check')
+          print(f'Components reported, including nested files: **{len(dependencies)}**')
+          print(f'Findings: **{findings}** (failure threshold: CVSS ≥ 7.0)')
+          PY
+      - name: Upload Dependency-Check reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sca-dependency-check
+          path: reports/
+          if-no-files-found: error

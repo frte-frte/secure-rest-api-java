@@ -1,0 +1,6 @@
+/target/
+/instance/
+/reports/
+/.mvn-cache/
+/.env
+/.env.*
